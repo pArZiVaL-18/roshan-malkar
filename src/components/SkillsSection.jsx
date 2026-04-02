@@ -1,0 +1,129 @@
+import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
+import DnsRoundedIcon from "@mui/icons-material/DnsRounded";
+import LaptopMacRoundedIcon from "@mui/icons-material/LaptopMacRounded";
+import StorageRoundedIcon from "@mui/icons-material/StorageRounded";
+import {
+  Box,
+  Card,
+  CardContent,
+  Container,
+  Grid,
+  LinearProgress,
+  Stack,
+  Tooltip,
+  Typography,
+} from "@mui/material";
+import { alpha, keyframes } from "@mui/material/styles";
+import RevealOnScroll from "./RevealOnScroll";
+import SectionHeader from "./SectionHeader";
+
+const pulseDot = keyframes`
+  0% {
+    box-shadow: 0 0 0 0 rgba(1, 225, 255, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(1, 225, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(1, 225, 255, 0);
+  }
+`;
+
+const categoryIconMap = {
+  "Programming Languages": <CodeRoundedIcon fontSize="small" />,
+  Frontend: <LaptopMacRoundedIcon fontSize="small" />,
+  "Databases & Tools": <StorageRoundedIcon fontSize="small" />,
+  Backend: <DnsRoundedIcon fontSize="small" />,
+};
+
+export default function SkillsSection({ categories }) {
+  return (
+    <Container component="section" id="skills" maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
+      <SectionHeader title="skills" />
+
+      <Grid container spacing={2.4}>
+        {categories.map((category, categoryIndex) => (
+          <Grid key={category.title} item xs={12} md={6}>
+            <RevealOnScroll delay={categoryIndex * 90}>
+              <Card sx={{ height: "100%" }}>
+                <CardContent>
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    spacing={1}
+                    sx={{
+                      mb: 3,
+                      pb: 1.2,
+                      borderBottom: "2px solid",
+                      borderColor: "divider",
+                    }}
+                  >
+                    <Box sx={{ color: "primary.main", display: "flex", alignItems: "center" }}>
+                      {categoryIconMap[category.title]}
+                    </Box>
+                    <Typography variant="h6">{category.title}</Typography>
+                  </Stack>
+
+                  <Stack spacing={2.2}>
+                    {category.items.map((item) => (
+                      <Tooltip key={`${category.title}-${item.name}`} title={item.tooltip} arrow placement="top-start">
+                        <Box>
+                          <Stack
+                            direction={{ xs: "column", sm: "row" }}
+                            justifyContent="space-between"
+                            spacing={1}
+                            sx={{ mb: 0.5 }}
+                          >
+                            <Typography sx={{ fontWeight: 700 }}>{item.name}</Typography>
+                            <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                              {item.level}%
+                            </Typography>
+                          </Stack>
+
+                          <Box sx={{ position: "relative", mb: 0.7 }}>
+                            <LinearProgress
+                              variant="determinate"
+                              value={item.level}
+                              sx={{
+                                height: 10,
+                                borderRadius: 10,
+                                backgroundColor: (theme) =>
+                                  alpha(theme.palette.text.primary, theme.palette.mode === "dark" ? 0.18 : 0.12),
+                                "& .MuiLinearProgress-bar": {
+                                  borderRadius: 10,
+                                  background: (theme) =>
+                                    `linear-gradient(90deg, ${theme.palette.secondary.main}, ${theme.palette.primary.main})`,
+                                },
+                              }}
+                            />
+                            <Box
+                              sx={{
+                                position: "absolute",
+                                top: "50%",
+                                left: `calc(${item.level}% - 8px)`,
+                                width: 16,
+                                height: 16,
+                                borderRadius: "50%",
+                                transform: "translateY(-50%)",
+                                backgroundColor: "primary.main",
+                                animation: `${pulseDot} 1s ease-in-out infinite`,
+                              }}
+                            />
+                          </Box>
+
+                          <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                            {item.details}
+                          </Typography>
+                        </Box>
+                      </Tooltip>
+                    ))}
+                  </Stack>
+                </CardContent>
+              </Card>
+            </RevealOnScroll>
+          </Grid>
+        ))}
+      </Grid>
+    </Container>
+  );
+}

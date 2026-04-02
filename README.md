@@ -1,35 +1,89 @@
-# 🌟 Roshan Malkar – Portfolio Website
+# Roshan Malkar Portfolio (React + MUI)
 
-Welcome to my personal developer portfolio website! This site showcases who I am, what I do, and the projects I’ve built. It's a reflection of my journey as a computer science student and aspiring software Engineer.
+This project is a full migration of the original static portfolio into a scalable React application using Vite and Material UI.
 
-## 🔍 Overview
+## Tech Stack
 
-This portfolio highlights:
+- React (Vite)
+- MUI (Material UI)
+- Emotion (MUI styling engine)
 
--   💻 My skills and technologies I work with
--   📂 Featured projects with GitHub links
--   📝 Resume/CV download option
--   ✨ Clean, responsive, and modern UI
+## Features
 
-## 🛠️ Built With
+- Component-based architecture
+- MUI-driven styling (no legacy stylesheet dependency)
+- Dark and light mode toggle with persisted preference
+- Responsive layout with MUI breakpoints
+- Typewriter hero animation using React hooks
+- Quote fetching with graceful fallback
+- Animated reveal effects for timeline, projects, and skills
 
--   **HTML5**
--   **CSS3**
--   **JavaScript**
+## Project Structure
 
-> ⚡ _Optimized for desktop and mobile devices._
+```text
+Roshan-Malkar/
+├── public/
+│   ├── icon.jpg
+│   ├── leetcode.png
+│   ├── profile1.jpg
+│   ├── project1.png
+│   ├── project4.png
+│   ├── project5.png
+│   ├── todo.png
+│   └── zoom.png
+├── src/
+│   ├── components/
+│   │   ├── BackgroundEffects.jsx
+│   │   ├── ContactSection.jsx
+│   │   ├── EducationSection.jsx
+│   │   ├── FooterSection.jsx
+│   │   ├── HeroSection.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── ProjectsSection.jsx
+│   │   ├── QuoteSection.jsx
+│   │   ├── RevealOnScroll.jsx
+│   │   ├── SectionHeader.jsx
+│   │   ├── SkillsSection.jsx
+│   │   └── SocialRail.jsx
+│   ├── data/
+│   │   └── portfolioData.js
+│   ├── hooks/
+│   │   ├── useScrollSpy.js
+│   │   └── useTypewriter.js
+│   ├── pages/
+│   │   └── HomePage.jsx
+│   ├── theme/
+│   │   └── appTheme.js
+│   ├── App.jsx
+│   └── main.jsx
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
 
-## 📸 Preview
+## Getting Started
 
-👉 [Live Demo](https://roshanmalkar.onrender.com)
-
-## 📂 Folder Structure
+1. Install dependencies:
 
 ```bash
-portfolio/
-├── public/             # Images, icons, etc.
-├── script.js           # Script file
-├── styles.             # CSS files
-├── index.html          # Main entry point
-└── README.md           # Project overview
+npm install
+```
+
+2. Start the development server:
+
+```bash
+npm run dev
+```
+
+3. Build for production:
+
+```bash
+npm run build
+```
+
+4. Preview production build locally:
+
+```bash
+npm run preview
 ```
