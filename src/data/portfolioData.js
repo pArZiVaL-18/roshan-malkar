@@ -2,11 +2,11 @@ export const resumeUrl =
   "https://drive.google.com/file/d/12LsB5uOkq0K48BrXeHZ5SU_AJ4x9vcyA/view?usp=sharing";
 
 export const navItems = [
-  { id: "home", label: "#home" },
-  { id: "education", label: "#education" },
-  { id: "projects", label: "#projects" },
-  { id: "skills", label: "#skills" },
-  { id: "contact", label: "#contact-me" },
+  { id: "home", label: "#home", path: "/" },
+  { id: "education", label: "#education", path: "/education" },
+  { id: "projects", label: "#projects", path: "/projects" },
+  { id: "skills", label: "#skills", path: "/skills" },
+  { id: "contact", label: "#contact-me", path: "/contact-me" },
 ];
 
 export const socialLinks = [
