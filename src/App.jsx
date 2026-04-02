@@ -1,6 +1,12 @@
 import { CssBaseline, ThemeProvider, useMediaQuery } from "@mui/material";
 import { useEffect, useMemo, useState } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import AppLayout from "./components/AppLayout";
+import ContactPage from "./pages/ContactPage";
+import EducationPage from "./pages/EducationPage";
 import HomePage from "./pages/HomePage";
+import ProjectsPage from "./pages/ProjectsPage";
+import SkillsPage from "./pages/SkillsPage";
 import { getPortfolioTheme } from "./theme/appTheme";
 
 const STORAGE_KEY = "portfolio-color-mode";
@@ -39,9 +45,22 @@ export default function App() {
   };
 
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <HomePage mode={mode} onToggleMode={handleToggleMode} />
-    </ThemeProvider>
+    <BrowserRouter>
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <Routes>
+          <Route
+            element={<AppLayout mode={mode} onToggleMode={handleToggleMode} />}
+          >
+            <Route path="/" element={<HomePage />} />
+            <Route path="/education" element={<EducationPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/skills" element={<SkillsPage />} />
+            <Route path="/contact-me" element={<ContactPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </ThemeProvider>
+    </BrowserRouter>
   );
 }

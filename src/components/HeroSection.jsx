@@ -1,6 +1,7 @@
 import ArrowDownwardRoundedIcon from "@mui/icons-material/ArrowDownwardRounded";
 import { Box, Button, Container, Grid, Stack, Typography } from "@mui/material";
 import { alpha, keyframes } from "@mui/material/styles";
+import { Link as RouterLink } from "react-router-dom";
 import { useTypewriter } from "../hooks/useTypewriter";
 
 const spin = keyframes`
@@ -29,8 +30,18 @@ export default function HeroSection({ titles, resumeUrl }) {
   });
 
   return (
-    <Container component="section" id="home" maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
-      <Grid container spacing={{ xs: 5, md: 8 }} alignItems="center">
+    <Container
+      component="section"
+      id="home"
+      maxWidth="lg"
+      sx={{
+        height: "100%",
+        py: { xs: 2, md: 3 },
+        display: "flex",
+        alignItems: "center",
+      }}
+    >
+      <Grid container spacing={{ xs: 3, md: 4 }} alignItems="center">
         <Grid item xs={12} md={7}>
           <Typography variant="h1" sx={{ lineHeight: 1.08, mb: 1.5 }}>
             Hi, I&apos;m <Box component="span" sx={{ color: "primary.main" }}>Roshan</Box>
@@ -46,7 +57,7 @@ export default function HeroSection({ titles, resumeUrl }) {
           >
             <Typography
               sx={{
-                fontSize: { xs: "1.35rem", md: "2rem" },
+                fontSize: { xs: "1.2rem", md: "1.7rem" },
                 fontWeight: 700,
                 color: "text.secondary",
                 lineHeight: 1.1,
@@ -67,7 +78,7 @@ export default function HeroSection({ titles, resumeUrl }) {
             </Typography>
           </Box>
 
-          <Typography variant="body1" sx={{ maxWidth: 580, mb: 3.2, color: "text.secondary" }}>
+          <Typography variant="body1" sx={{ maxWidth: 580, mb: 2.4, color: "text.secondary" }}>
             Right now, I am all about cracking DSA problems, crafting smooth frontends,
             and wiring up powerful backends.
           </Typography>
@@ -85,8 +96,8 @@ export default function HeroSection({ titles, resumeUrl }) {
               Resume
             </Button>
             <Button
-              component="a"
-              href="#projects"
+              component={RouterLink}
+              to="/projects"
               variant="contained"
               sx={{ color: "#041017" }}
             >
@@ -98,7 +109,7 @@ export default function HeroSection({ titles, resumeUrl }) {
         <Grid item xs={12} md={5}>
           <Box
             sx={{
-              width: { xs: 250, sm: 300, md: 360 },
+              width: { xs: 210, sm: 240, md: 300 },
               aspectRatio: "1 / 1",
               mx: "auto",
               position: "relative",

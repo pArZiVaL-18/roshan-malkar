@@ -17,22 +17,33 @@ import {
   Typography,
 } from "@mui/material";
 import { alpha, useTheme } from "@mui/material/styles";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link as RouterLink, useLocation } from "react-router-dom";
 
 export default function Navbar({
   navItems,
-  activeSection,
-  onNavigate,
   mode,
   onToggleMode,
 }) {
   const theme = useTheme();
+  const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  const handleNavigate = (id) => {
-    onNavigate(id);
+  const isActivePath = (path) => {
+    if (path === "/") {
+      return location.pathname === "/";
+    }
+
+    return location.pathname.startsWith(path);
+  };
+
+  const handleCloseDrawer = () => {
     setDrawerOpen(false);
   };
+
+  useEffect(() => {
+    setDrawerOpen(false);
+  }, [location.pathname]);
 
   return (
     <>
@@ -73,12 +84,13 @@ export default function Navbar({
               }}
             >
               {navItems.map((item) => {
-                const isActive = activeSection === item.id;
+                const isActive = isActivePath(item.path);
                 return (
                   <Button
                     key={item.id}
                     color="inherit"
-                    onClick={() => handleNavigate(item.id)}
+                    component={RouterLink}
+                    to={item.path}
                     sx={{
                       color: isActive ? "primary.main" : "text.secondary",
                       borderBottom: "2px solid",
@@ -115,7 +127,7 @@ export default function Navbar({
       <Drawer
         anchor="right"
         open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
+        onClose={handleCloseDrawer}
         PaperProps={{
           sx: {
             width: 260,
@@ -132,8 +144,10 @@ export default function Navbar({
             {navItems.map((item) => (
               <ListItemButton
                 key={item.id}
-                onClick={() => handleNavigate(item.id)}
-                selected={activeSection === item.id}
+                component={RouterLink}
+                to={item.path}
+                onClick={handleCloseDrawer}
+                selected={isActivePath(item.path)}
               >
                 <ListItemText primary={item.label} />
               </ListItemButton>

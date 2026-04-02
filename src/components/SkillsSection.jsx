@@ -38,22 +38,33 @@ const categoryIconMap = {
 
 export default function SkillsSection({ categories }) {
   return (
-    <Container component="section" id="skills" maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
+    <Container
+      component="section"
+      id="skills"
+      maxWidth="lg"
+      sx={{
+        height: "100%",
+        py: { xs: 2, md: 3 },
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+      }}
+    >
       <SectionHeader title="skills" />
 
-      <Grid container spacing={2.4}>
+      <Grid container spacing={1.5}>
         {categories.map((category, categoryIndex) => (
           <Grid key={category.title} item xs={12} md={6}>
             <RevealOnScroll delay={categoryIndex * 90}>
               <Card sx={{ height: "100%" }}>
-                <CardContent>
+                <CardContent sx={{ p: 1.5 }}>
                   <Stack
                     direction="row"
                     alignItems="center"
                     spacing={1}
                     sx={{
-                      mb: 3,
-                      pb: 1.2,
+                      mb: 1.2,
+                      pb: 0.7,
                       borderBottom: "2px solid",
                       borderColor: "divider",
                     }}
@@ -61,10 +72,10 @@ export default function SkillsSection({ categories }) {
                     <Box sx={{ color: "primary.main", display: "flex", alignItems: "center" }}>
                       {categoryIconMap[category.title]}
                     </Box>
-                    <Typography variant="h6">{category.title}</Typography>
+                    <Typography variant="subtitle1">{category.title}</Typography>
                   </Stack>
 
-                  <Stack spacing={2.2}>
+                  <Stack spacing={1.2}>
                     {category.items.map((item) => (
                       <Tooltip key={`${category.title}-${item.name}`} title={item.tooltip} arrow placement="top-start">
                         <Box>
@@ -72,9 +83,11 @@ export default function SkillsSection({ categories }) {
                             direction={{ xs: "column", sm: "row" }}
                             justifyContent="space-between"
                             spacing={1}
-                            sx={{ mb: 0.5 }}
+                            sx={{ mb: 0.3 }}
                           >
-                            <Typography sx={{ fontWeight: 700 }}>{item.name}</Typography>
+                            <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                              {item.name}
+                            </Typography>
                             <Typography variant="body2" sx={{ color: "text.secondary" }}>
                               {item.level}%
                             </Typography>
@@ -85,7 +98,7 @@ export default function SkillsSection({ categories }) {
                               variant="determinate"
                               value={item.level}
                               sx={{
-                                height: 10,
+                                height: 7,
                                 borderRadius: 10,
                                 backgroundColor: (theme) =>
                                   alpha(theme.palette.text.primary, theme.palette.mode === "dark" ? 0.18 : 0.12),
@@ -100,9 +113,9 @@ export default function SkillsSection({ categories }) {
                               sx={{
                                 position: "absolute",
                                 top: "50%",
-                                left: `calc(${item.level}% - 8px)`,
-                                width: 16,
-                                height: 16,
+                                left: `calc(${item.level}% - 6px)`,
+                                width: 12,
+                                height: 12,
                                 borderRadius: "50%",
                                 transform: "translateY(-50%)",
                                 backgroundColor: "primary.main",
@@ -111,7 +124,16 @@ export default function SkillsSection({ categories }) {
                             />
                           </Box>
 
-                          <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                          <Typography
+                            variant="caption"
+                            sx={{
+                              color: "text.secondary",
+                              display: "block",
+                              whiteSpace: "nowrap",
+                              overflow: "hidden",
+                              textOverflow: "ellipsis",
+                            }}
+                          >
                             {item.details}
                           </Typography>
                         </Box>

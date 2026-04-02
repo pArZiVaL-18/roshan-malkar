@@ -7,7 +7,7 @@ export default function SectionHeader({ title }) {
         display: "flex",
         alignItems: "center",
         gap: 2,
-        mb: { xs: 4, md: 6 },
+        mb: { xs: 2, md: 3 },
       }}
     >
       <Typography variant="h2" sx={{ fontSize: { xs: "1.6rem", md: "2rem" } }}>

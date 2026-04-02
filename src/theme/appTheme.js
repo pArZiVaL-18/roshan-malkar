@@ -54,15 +54,22 @@ export function getPortfolioTheme(mode) {
       MuiCssBaseline: {
         styleOverrides: {
           html: {
+            height: "100%",
             scrollBehavior: "smooth",
+            overflow: "hidden",
           },
           body: {
             margin: 0,
             minHeight: "100vh",
+            height: "100%",
+            overflow: "hidden",
             backgroundColor: isDark ? "#121212" : "#f4fcff",
             backgroundImage: isDark
               ? "radial-gradient(circle at 20% 0%, rgba(1, 225, 255, 0.08), transparent 55%)"
               : "radial-gradient(circle at 20% 0%, rgba(13, 131, 147, 0.08), transparent 55%)",
+          },
+          "#root": {
+            height: "100%",
           },
           "*": {
             boxSizing: "border-box",

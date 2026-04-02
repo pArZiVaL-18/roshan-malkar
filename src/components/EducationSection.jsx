@@ -17,10 +17,21 @@ const pulse = keyframes`
 
 export default function EducationSection({ items }) {
   return (
-    <Container component="section" id="education" maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
+    <Container
+      component="section"
+      id="education"
+      maxWidth="lg"
+      sx={{
+        height: "100%",
+        py: { xs: 2, md: 3 },
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+      }}
+    >
       <SectionHeader title="education" />
 
-      <Box sx={{ position: "relative", maxWidth: 900, mx: "auto" }}>
+      <Box sx={{ position: "relative", maxWidth: 900, mx: "auto", width: "100%" }}>
         <Box
           sx={{
             display: { xs: "none", md: "block" },
@@ -36,7 +47,7 @@ export default function EducationSection({ items }) {
           }}
         />
 
-        <Stack spacing={3}>
+        <Stack spacing={1.5}>
           {items.map((item, index) => (
             <RevealOnScroll key={`${item.year}-${item.institute}`} delay={index * 100}>
               <Box
@@ -71,17 +82,20 @@ export default function EducationSection({ items }) {
                   elevation={0}
                   sx={{
                     width: { xs: "100%", md: "45%" },
-                    p: { xs: 2.1, md: 2.6 },
+                    p: { xs: 1.5, md: 1.8 },
                     border: "1px solid",
                     borderColor: "divider",
                     backgroundImage: "none",
                   }}
                 >
-                  <Typography variant="h6" sx={{ color: "primary.main", mb: 0.8 }}>
+                  <Typography variant="subtitle1" sx={{ color: "primary.main", mb: 0.5 }}>
                     {item.year} <Box component="span">({item.score})</Box>
                   </Typography>
-                  <Typography sx={{ color: "text.secondary", mb: 1 }}>{item.details}</Typography>
+                  <Typography variant="body2" sx={{ color: "text.secondary", mb: 0.6 }}>
+                    {item.details}
+                  </Typography>
                   <Typography
+                    variant="body2"
                     sx={{
                       pl: 1.2,
                       borderLeft: "2px solid",

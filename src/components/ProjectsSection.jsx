@@ -17,9 +17,20 @@ import SectionHeader from "./SectionHeader";
 
 export default function ProjectsSection({ items }) {
   return (
-    <Container component="section" id="projects" maxWidth="lg" sx={{ py: { xs: 7, md: 10 } }}>
+    <Container
+      component="section"
+      id="projects"
+      maxWidth="lg"
+      sx={{
+        height: "100%",
+        py: { xs: 2, md: 3 },
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+      }}
+    >
       <SectionHeader title="projects" />
-      <Grid container spacing={3}>
+      <Grid container spacing={1.8}>
         {items.map((project, index) => (
           <Grid key={project.title} item xs={12} sm={6} lg={4}>
             <RevealOnScroll delay={index * 90}>
@@ -28,21 +39,32 @@ export default function ProjectsSection({ items }) {
                   component="img"
                   image={project.image}
                   alt={project.title}
-                  sx={{ height: 220, objectFit: "cover" }}
+                  sx={{ height: 130, objectFit: "cover" }}
                   loading="lazy"
                 />
-                <CardContent sx={{ display: "flex", flexDirection: "column", flexGrow: 1 }}>
-                  <Typography variant="h6" sx={{ mb: 1 }}>
+                <CardContent sx={{ display: "flex", flexDirection: "column", flexGrow: 1, p: 1.5 }}>
+                  <Typography variant="subtitle1" sx={{ mb: 0.8 }}>
                     {project.title}
                   </Typography>
 
-                  <Stack direction="row" spacing={0.7} useFlexGap flexWrap="wrap" sx={{ mb: 1.2 }}>
+                  <Stack direction="row" spacing={0.5} useFlexGap flexWrap="wrap" sx={{ mb: 0.9 }}>
                     {project.tags.map((tag) => (
                       <Chip key={`${project.title}-${tag}`} label={tag} size="small" variant="outlined" />
                     ))}
                   </Stack>
 
-                  <Typography sx={{ color: "text.secondary", mb: 2.5, flexGrow: 1 }}>
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      color: "text.secondary",
+                      mb: 1.2,
+                      flexGrow: 1,
+                      display: "-webkit-box",
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical",
+                      overflow: "hidden",
+                    }}
+                  >
                     {project.description}
                   </Typography>
 
